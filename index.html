@@ -143,6 +143,10 @@ main{padding:28px clamp(16px,3vw,40px) 60px}
 .dotr{display:flex;gap:4px}.dotr i{width:10px;height:10px;border-radius:50%;background:var(--soft)}.dotr i.on{background:var(--rose)}
 dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,92vw)}
 dialog::backdrop{background:#2b1a2066}
+.wback{position:fixed;left:50%;top:22px;z-index:30;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 40px #3a255033;animation:wbin .5s cubic-bezier(.3,1.4,.5,1) both;cursor:pointer;max-width:calc(100vw - 32px)}
+.wback img{width:46px;height:46px;object-fit:contain}.wback b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:18px}.wback span{font-size:13px;color:var(--mut)}
+.wback.out{opacity:0;transform:translate(-50%,-12px);transition:.4s}
+@keyframes wbin{from{opacity:0;transform:translate(-50%,-20px) scale(.9)}}
 #welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#fff6e8 0%,#f9d7e3 28%,#c9b6e8 58%,#3a2550 100%);animation:wsky 3s ease-out both}
 @keyframes wsky{from{filter:brightness(.35)}to{filter:none}}
 #welcome .rays{position:absolute;left:50%;top:-30vmax;width:120vmax;height:120vmax;margin-left:-60vmax;background:repeating-conic-gradient(from 0deg at 50% 50%,#fff8 0deg 4deg,#fff0 4deg 14deg);-webkit-mask:radial-gradient(circle,#000 0%,#0000 62%);mask:radial-gradient(circle,#000 0%,#0000 62%);animation:wrays 60s linear infinite,wfade 2.4s ease-out both}
@@ -721,7 +725,9 @@ const CAT=(acc,c='#f4b183')=>`<svg viewBox="0 0 120 110"><path d="M22 40 30 8 52
 const SHADES='<path d="M26 50h30v14H30zM64 50h30l-4 14H64zM56 54h8" fill="#2b1a20" stroke="#2b1a20" stroke-width="2"/><rect x="31" y="53" width="6" height="4" fill="#fff"/><rect x="69" y="53" width="6" height="4" fill="#fff"/>';
 const SLEEPY='<path d="M34 58q8 6 16 0M70 58q8 6 16 0" fill="none" stroke="#2b1a20" stroke-width="3" stroke-linecap="round"/><text x="92" y="30" font-family="VT323,monospace" font-size="20" fill="#3a2550">z z</text>';
 const RICH='<circle cx="42" cy="58" r="10" fill="#fff" stroke="#2b1a20" stroke-width="3"/><circle cx="78" cy="58" r="10" fill="#fff" stroke="#2b1a20" stroke-width="3"/><text x="36" y="65" font-family="VT323,monospace" font-size="22" fill="#2f8f5b">$</text><text x="72" y="65" font-family="VT323,monospace" font-size="22" fill="#2f8f5b">$</text>';
-const welcome=()=>{if(S.welcomed)return;const w=document.createElement('div');w.id='welcome';
+const hello=()=>{if(sessionStorage.getItem('r90hi'))return;sessionStorage.setItem('r90hi',1);const n=myName(),e=document.createElement('div');e.className='wback';e.setAttribute('role','status');
+e.innerHTML=`<img src="michis/baile.png" alt=""><div><b>Hola de nuevo${n?', '+esc(n):''} ✨</b><span>${PRE?'Faltan '+(1-DN)+' días para tu reset':'Día '+S.day+' de 90 · fase '+(phase()+1)}</span></div>`;e.onclick=()=>e.remove();document.body.appendChild(e);setTimeout(()=>e.classList.add('out'),2600);setTimeout(()=>e.remove(),3100)};
+const welcome=()=>{if(S.welcomed){hello();return}S.welcomed=1;save();sessionStorage.setItem('r90hi',1);const w=document.createElement('div');w.id='welcome';
 const words=['Bienvenida','a','tu'];let k=0;const sp=(t,e)=>`<span style="animation-delay:${1.5+0.28*k++}s">${e?'<em>'+t+'</em>':t}</span>`;
 const stars=Array.from({length:46},()=>`<i class="sp" style="left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${6+Math.random()*16}px;--d:${2+Math.random()*3}s;--w:${Math.random()*4}s"></i>`).join('');
 const falls=Array.from({length:18},()=>`<i class="fall" style="left:${Math.random()*100}%;--d:${5+Math.random()*6}s;--w:${Math.random()*6}s"></i>`).join('');
@@ -799,7 +805,7 @@ else if(t.id==='bStart'){breathT.forEach(clearTimeout);const b=$('breath');let c
 else if(d.wreset!=null)S.wheel={};
 else if(d.logout!=null){window.R90.logout();return}
 else if(d.themeT!=null)S.theme=S.theme==='dark'?'light':'dark';
-else if(d.wel){S.welcomed=1;save();$('welcome').remove();location.hash=d.wel;if(d.wel==='hoy')render();return}
+else if(d.wel){$('welcome').remove();location.hash=d.wel;if(d.wel==='hoy')render();return}
 else if(d.fl){clearInterval(FT.iv);FT.run=0;FT.len=FT.left=+d.fl*60}
 else if(t.id==='tgo'){if(FT.run){clearInterval(FT.iv);FT.run=0}else{FT.run=1;FT.iv=setInterval(tick,1000)}}
 else if(t.id==='treset'){clearInterval(FT.iv);FT.run=0;FT.left=FT.len}
